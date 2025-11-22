@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Find and post jobs — modern Job Posting site built with HTML, CSS, and Vanilla JS"
+    />
+    <title>JobsHub — Home</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">JobsHub</a>
+        <button
+          class="nav-toggle"
+          aria-controls="main-nav"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Menu</span>
+          <span class="menu-label">Menu</span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <nav id="main-nav" class="nav">
+          <a href="index.html">Home</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="post-job.html">Post a Job</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1>Find your next opportunity</h1>
+            <p>
+              Search top jobs, fast applications, and remote-friendly roles.
+            </p>
+            <form id="home-search" class="search-form" onsubmit="return false;">
+              <input
+                id="home-search-input"
+                type="text"
+                placeholder="Job title or location"
+                aria-label="Search jobs"
+              />
+              <button id="home-search-btn" class="btn">Search Jobs</button>
+            </form>
+          </div>
+          <div class="hero-illustration" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="features container">
+        <div class="feature">
+          <h3>Quality Listings</h3>
+          <p>Well-structured job posts and easy to apply flows.</p>
+        </div>
+        <div class="feature">
+          <h3>Post a Job</h3>
+          <p>Employers can post jobs quickly using our admin form.</p>
+        </div>
+        <div class="feature">
+          <h3>Responsive</h3>
+          <p>Mobile-first, clean UI with modern interactions.</p>
+        </div>
+      </section>
+
+      <section id="about" class="container about">
+        <h2>About JobsHub</h2>
+        <p>
+          This demo app showcases simple job posting features using HTML, CSS,
+          and vanilla JavaScript. Data is stored locally in your browser.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> JobsHub — Demo site</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document
+        .getElementById("home-search-btn")
+        .addEventListener("click", function () {
+          const q = document.getElementById("home-search-input").value.trim();
+          const url = new URL(window.location.href);
+          const base =
+            url.origin + url.pathname.replace(/index.html$/, "") + "jobs.html";
+          if (q) window.location.href = base + "?q=" + encodeURIComponent(q);
+          else window.location.href = base;
+        });
+    </script>
+  </body>
+</html>

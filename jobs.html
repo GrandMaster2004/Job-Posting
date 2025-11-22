@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Browse jobs — Jobs listing" />
+    <title>JobsHub — Jobs</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">JobsHub</a>
+        <button
+          class="nav-toggle"
+          aria-controls="main-nav"
+          aria-expanded="false"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="sr-only">Menu</span>
+          <span class="menu-label">Menu</span>
+        </button>
+        <nav id="main-nav" class="nav">
+          <a href="index.html">Home</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="post-job.html">Post a Job</a>
+          <a href="index.html#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="list-controls">
+        <div class="search-row">
+          <input
+            id="jobs-search"
+            type="search"
+            placeholder="Search by title or location"
+          />
+          <div class="filters">
+            <label
+              ><input
+                type="checkbox"
+                value="FULL_TIME"
+                class="filter"
+                checked
+              />
+              Full-Time</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                value="PART_TIME"
+                class="filter"
+                checked
+              />
+              Part-Time</label
+            >
+            <label
+              ><input type="checkbox" value="REMOTE" class="filter" checked />
+              Remote</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                value="INTERNSHIP"
+                class="filter"
+                checked
+              />
+              Internship</label
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="jobs-list" class="jobs-grid">
+        <!-- Job cards injected by script.js -->
+      </section>
+
+      <div id="no-results" class="no-results" hidden>No jobs found.</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> JobsHub</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      // Pre-fill search from query param
+      const params = new URLSearchParams(location.search);
+      const q = params.get("q");
+      if (q) document.getElementById("jobs-search").value = q;
+    </script>
+  </body>
+</html>

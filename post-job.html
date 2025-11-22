@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Post a job on JobsHub" />
+    <title>JobsHub — Post a Job</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">JobsHub</a>
+        <button
+          class="nav-toggle"
+          aria-controls="main-nav"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Menu</span>
+          <span class="menu-label">Menu</span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <nav id="main-nav" class="nav">
+          <a href="index.html">Home</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="post-job.html">Post a Job</a>
+          <a href="index.html#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>Post a Job</h1>
+      <form id="post-job-form" class="post-job-form">
+        <div class="grid">
+          <label>Job Title<input name="title" required /></label>
+          <label>Company Name<input name="company" required /></label>
+          <label>Location<input name="location" required /></label>
+          <label
+            >Employment Type
+            <select name="employmentType">
+              <option value="FULL_TIME">Full-Time</option>
+              <option value="PART_TIME">Part-Time</option>
+              <option value="REMOTE">Remote</option>
+              <option value="INTERNSHIP">Internship</option>
+            </select>
+          </label>
+          <label
+            >Salary Min<input type="number" name="salaryMin" min="0" value="0"
+          /></label>
+          <label
+            >Salary Max<input type="number" name="salaryMax" min="0" value="0"
+          /></label>
+          <label>Date Posted<input type="date" name="datePosted" /></label>
+          <label>Valid Through<input type="date" name="validThrough" /></label>
+        </div>
+
+        <label
+          >Short Description<textarea
+            name="description"
+            rows="3"
+            required
+          ></textarea>
+        </label>
+        <label
+          >Responsibilities<textarea
+            name="responsibilities"
+            rows="4"
+          ></textarea>
+        </label>
+        <label
+          >Qualifications<textarea name="qualifications" rows="4"></textarea>
+        </label>
+        <label
+          >Experience<textarea name="experience" rows="2"></textarea>
+        </label>
+        <label>How to Apply (URL or email)<input name="applyUrl" /></label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Post Job</button>
+          <a class="btn btn-muted" href="jobs.html">View Jobs</a>
+        </div>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> JobsHub</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
